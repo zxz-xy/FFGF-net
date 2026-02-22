@@ -1,28 +1,80 @@
-# Python 缓存
+# =========================
+# Python & 环境缓存
+# =========================
 __pycache__/
-*.pyc
-
-# 虚拟环境
-venv/
+*.py[cod]
+*$py.class
+*.so
+.Python
 env/
-.venv/
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
 
-# Jupyter 检查点
-.ipynb_checkpoints/
+# =========================
+# 虚拟环境 (Virtual Environments)
+# =========================
+venv/
+.env
+.venv
+env.bak/
+venv.bak/
 
-# 日志
-*.log
-
-
-# 模型权重
-checkpoints/
+# =========================
+# 深度学习 & PyTorch 相关
+# =========================
+# 忽略所有的权重文件和断点续传文件
 *.pth
 *.pt
+*.ckpt
+*.weights
+*.h5
+*.pb
+*.onnx
 
-# IDE 配置
-.vscode/
+# 忽略日志和 TensorBoard 运行记录
+logs/
+runs/
+tensorboard/
+wandb/
+
+# =========================
+# 数据集 & 本地配置
+# =========================
+# 忽略庞大的数据集文件夹
+data/
+datasets/
+NJFU/
+SZU/
+ETH/
+
+# 忽略本地写死的路径或配置脚本
+local_config.py
+local_settings.py
+
+# =========================
+# IDE & 编辑器配置
+# =========================
 .idea/
-
-# 系统文件
+.vscode/
+*.swp
+*.swo
 .DS_Store
 Thumbs.db
+
+# =========================
+# Jupyter Notebook 缓存
+# =========================
+.ipynb_checkpoints

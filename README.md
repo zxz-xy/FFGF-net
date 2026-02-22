@@ -1,13 +1,16 @@
 # FFGF-Net
 
 ## Project Structure
+
+```text
 FFGF/
-├── datasets/                 # Dataset directory
-├── train.py                 # Training script
-├── model.py                 # Model definition
-├── engine.py                # Training engine
-├── eval.py                  # Evaluation script
-└── utils.py                 # Utility functions
+├── datasets/             # Dataset directory
+├── train.py              # Training script
+├── model.py              # Model definition
+├── engine.py             # Training engine
+├── eval.py               # Evaluation script
+└── utils.py              # Utility functions
+```
 
 ## Requirements
 - cuda 11.3

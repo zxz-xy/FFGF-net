@@ -4,11 +4,7 @@ import torch.nn.functional as F
 import math
 from pathlib import Path
 import timm
-
-from CAS import AdditiveTokenMixer
-from ELA import ELA
 from patch_attention import PatchAttentionBlock
-
 from CanopyTextureAnalyzer import CanopyTextureAnalyzer
 
 
@@ -130,29 +126,10 @@ class FFGF(nn.Module):
         y, feature_matrix = self.ffgf_layers(x)
         return y, feature_matrix
 
-
     def forward(self, x):
         x = self.feature_extractor(x)
         y, feature_matrix = self.ffgf_layers(x)
         return y, feature_matrix
-
-
-class CanopyPatchExtractor(nn.Module):
-
-    def __init__(self, pool_size, resolution, kernel_size, num_rois):
-        super(CanopyPatchExtractor, self).__init__()
-        self.pool_size = pool_size
-        self.unfold = nn.Unfold(kernel_size, 1, 0, (resolution - kernel_size) // 2)
-        self.kernel_size = kernel_size
-        self.num_rois = num_rois
-
-    def forward(self, x):
-        B, C, H, W = x.shape
-        outputs = self.unfold(x)
-        outputs = outputs.view(B, C, self.kernel_size, self.kernel_size, self.num_rois).permute(4, 0, 1, 2, 3)
-        outputs = outputs.contiguous().view(-1, C, self.kernel_size, self.kernel_size)
-        outputs = F.interpolate(outputs, size=(self.pool_size, self.pool_size), mode='bilinear', align_corners=False)
-        return outputs.view(B, self.num_rois, C, self.pool_size, self.pool_size)
 
 def save_model(model: torch.nn.Module,
                target_dir: str,
@@ -169,3 +146,4 @@ def save_model(model: torch.nn.Module,
     # Save the model state_dict()
     torch.save(obj=model.state_dict(),
                f=model_save_path)
+
